@@ -39,7 +39,7 @@
       </div>
       <div class="hero-art">
   <img class="hero-logo" src="images/stone-table-logo.png" alt="Stone Table Coffee logo">
-  <p class="logo-verse">&ldquo;I can do all things through Christ which strengtheneth me.&rdquo; <span>Philippians 4:13</span></p>
+  <p class="logo-verse">&ldquo;Behold, how good and how pleasant it is for brethren to dwell together in unity!.&rdquo; <span>Psalms 133:1</span></p>
 </div>
     </section>
 
@@ -52,18 +52,18 @@
       </div>
 
       <ul class="menu-list is-active" id="coffee">
-        <li><img src="images/espresso.jpg" alt="Espresso" loading="lazy"><div><h3>Espresso</h3><p>Rich, short and strong.</p></div><span>$3.00</span></li>
-        <li><img src="images/americano.jpg" alt="Americano" loading="lazy"><div><h3>Americano</h3><p>Espresso stretched with hot water.</p></div><span>$3.50</span></li>
-        <li><img src="images/latte.jpg" alt="Latte" loading="lazy"><div><h3>Latte</h3><p>Smooth espresso with steamed milk.</p></div><span>$4.50</span></li>
-        <li><img src="images/cappuccino.jpg" alt="Cappuccino" loading="lazy"><div><h3>Cappuccino</h3><p>Equal parts espresso, milk and foam.</p></div><span>$4.50</span></li>
-        <li><img src="images/iced-coffee.jpg" alt="Iced coffee" loading="lazy"><div><h3>Iced coffee</h3><p>Slow-brewed and served over ice.</p></div><span>$4.00</span></li>
+        <li><img src="images/Espresso Coffee.jpeg" alt="Espresso" loading="lazy"><div><h3>Espresso</h3><p>Rich, short and strong.</p></div><span>$3.00</span></li>
+        <li><img src="images/Americano coffee.jpeg" alt="Americano" loading="lazy"><div><h3>Americano</h3><p>Espresso stretched with hot water.</p></div><span>$3.50</span></li>
+        <li><img src="images/Virtuoso Latte.jpeg" alt="Latte" loading="lazy"><div><h3>Latte</h3><p>Smooth espresso with steamed milk.</p></div><span>$4.50</span></li>
+        <li><img src="images/Cappuccino coffee.jpeg" alt="Cappuccino" loading="lazy"><div><h3>Cappuccino</h3><p>Equal parts espresso, milk and foam.</p></div><span>$4.50</span></li>
+        <li><img src="images/Iced latte coffee.jpeg" alt="Iced coffee" loading="lazy"><div><h3>Iced coffee</h3><p>Slow-brewed and served over ice.</p></div><span>$4.00</span></li>
       </ul>
 
       <ul class="menu-list" id="doughnuts">
-        <li><img src="images/glazed.jpg" alt="Classic glazed" loading="lazy"><div><h3>Classic glazed</h3><p>Soft, light, sugar-glazed.</p></div><span>$2.50</span></li>
-        <li><img src="images/chocolate-dip.jpg" alt="Chocolate dip" loading="lazy"><div><h3>Chocolate dip</h3><p>Dipped in dark chocolate.</p></div><span>$3.00</span></li>
-        <li><img src="images/strawberry-sprinkle.jpg" alt="Strawberry sprinkle" loading="lazy"><div><h3>Strawberry sprinkle</h3><p>Pink icing and rainbow sprinkles.</p></div><span>$3.00</span></li>
-        <li><img src="images/cinnamon-sugar.jpg" alt="Cinnamon sugar" loading="lazy"><div><h3>Cinnamon sugar</h3><p>Rolled warm in cinnamon sugar.</p></div><span>$2.75</span></li>
+        <li><img src="images/Chocolate glazed doughnut.jpeg" alt="Classic glazed" loading="lazy"><div><h3>Classic glazed</h3><p>Soft, light, sugar-glazed.</p></div><span>$2.50</span></li>
+        <li><img src="images/Chocolate dipped doughnut.jpeg" alt="Chocolate dip" loading="lazy"><div><h3>Chocolate dip</h3><p>Dipped in dark chocolate.</p></div><span>$3.00</span></li>
+        <li><img src="images/Strawberry sprinkle doughnut.jpeg" alt="Strawberry sprinkle" loading="lazy"><div><h3>Strawberry sprinkle</h3><p>Pink icing and rainbow sprinkles.</p></div><span>$3.00</span></li>
+        <li><img src="images/Cinnamon sugar doughnut.jpeg" alt="Cinnamon sugar" loading="lazy"><div><h3>Cinnamon sugar</h3><p>Rolled warm in cinnamon sugar.</p></div><span>$2.75</span></li>
       </ul>
 
       <ul class="menu-list" id="snacks">
@@ -119,7 +119,44 @@
   <footer class="site-footer">
     <p>&copy; <span id="year">2026</span> Stone Table Coffee. All rights reserved.</p>
   </footer>
+ <script>
+    // Menu tabs
+    document.querySelectorAll('.tab').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.textContent.trim().toLowerCase();
+        document.querySelectorAll('.menu-list').forEach(function (list) {
+          list.style.display = 'none';
+        });
+        document.querySelectorAll('.tab').forEach(function (tab) {
+          tab.classList.remove('is-active');
+        });
+        document.getElementById(id).style.display = 'block';
+        btn.classList.add('is-active');
+      });
+    });
 
-  <script src="js/main.js"></script>
+    // Mobile menu button
+    var toggle = document.querySelector('.nav-toggle');
+    var nav = document.getElementById('nav');
+    toggle.addEventListener('click', function () {
+      nav.classList.toggle('is-open');
+    });
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        nav.classList.remove('is-open');
+      });
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Missing photo shows a colored tile instead of a broken image
+    document.querySelectorAll('.menu-list img').forEach(function (img) {
+      img.addEventListener('error', function () {
+        img.removeAttribute('src');
+        img.classList.add('no-photo');
+      });
+    });
+  </script>
 </body>
 </html>
