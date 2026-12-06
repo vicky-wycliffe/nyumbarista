@@ -34,6 +34,7 @@
         <p>Fresh coffee, warm doughnuts and snacks, in a spot where nobody checks the clock.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#menu">See the menu</a>
+          <a href="#order" class="nav-order">Order</a>
           <a class="btn btn-ghost" href="#visit">Find us</a>
         </div>
       </div>
@@ -74,7 +75,16 @@
       </ul>
       <p class="note">Sample items and prices. Replace them with the cafe's real menu and add photos to the images folder.</p>
     </section>
-
+<section class="section" id="order">
+  <h2>Order here</h2>
+  <div class="order-box">
+    <div id="order-items"></div>
+    <div class="order-total">Total: <b id="order-total">$0.00</b></div>
+    <input type="text" id="order-name" placeholder="Your name">
+    <button type="button" id="send-order" class="btn btn-primary">Send my order</button>
+    <p id="order-msg" class="note"></p>
+  </div>
+</section>
     <section class="section vibe" id="vibe">
       <h2>Come for the coffee, stay for the company</h2>
       <div class="vibe-grid">
@@ -158,5 +168,72 @@
       });
     });
   </script>
+  <script>
+  var orderEmail = 'hello@nyumbarista.com'; // change this to the cafe's real email
+
+  var items = [
+    { name: 'Espresso', price: 3.00 },
+    { name: 'Americano', price: 3.50 },
+    { name: 'Latte', price: 4.50 },
+    { name: 'Cappuccino', price: 4.50 },
+    { name: 'Iced coffee', price: 4.00 },
+    { name: 'Classic glazed', price: 2.50 },
+    { name: 'Chocolate dip', price: 3.00 },
+    { name: 'Strawberry sprinkle', price: 3.00 },
+    { name: 'Cinnamon sugar', price: 2.75 },
+    { name: 'Butter croissant', price: 3.50 },
+    { name: 'Grilled cheese', price: 6.00 },
+    { name: 'Samosas (3)', price: 5.00 },
+    { name: 'Cookie', price: 2.50 }
+  ];
+  var qty = {};
+  var box = document.getElementById('order-items');
+
+  items.forEach(function (item, i) {
+    qty[i] = 0;
+    var row = document.createElement('div');
+    row.className = 'order-row';
+    row.innerHTML =
+      '<span class="order-name">' + item.name + '</span>' +
+      '<span class="order-price">$' + item.price.toFixed(2) + '</span>' +
+      '<div class="order-qty">' +
+        '<button type="button" data-i="' + i + '" data-d="-1">&minus;</button>' +
+        '<b id="q' + i + '">0</b>' +
+        '<button type="button" data-i="' + i + '" data-d="1">+</button>' +
+      '</div>';
+    box.appendChild(row);
+  });
+
+  function orderTotal() {
+    var t = 0;
+    items.forEach(function (it, i) { t += it.price * qty[i]; });
+    return t;
+  }
+
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    var i = b.dataset.i;
+    qty[i] = Math.max(0, qty[i] + Number(b.dataset.d));
+    document.getElementById('q' + i).textContent = qty[i];
+    document.getElementById('order-total').textContent = '$' + orderTotal().toFixed(2);
+  });
+
+  document.getElementById('send-order').addEventListener('click', function () {
+    var msg = document.getElementById('order-msg');
+    var name = document.getElementById('order-name').value.trim();
+    var lines = [];
+    items.forEach(function (it, i) {
+      if (qty[i] > 0) lines.push(qty[i] + ' x ' + it.name + ' ($' + (it.price * qty[i]).toFixed(2) + ')');
+    });
+    if (lines.length === 0) { msg.textContent = 'Please pick at least one item.'; return; }
+    if (!name) { msg.textContent = 'Please enter your name.'; return; }
+    msg.textContent = 'Opening your email app to send the order...';
+    var body = 'Name: ' + name + '\n\n' + lines.join('\n') + '\n\nTotal: $' + orderTotal().toFixed(2);
+    window.location.href = 'mailto:' + orderEmail +
+      '?subject=' + encodeURIComponent('New order from ' + name) +
+      '&body=' + encodeURIComponent(body);
+  });
+</script>
 </body>
 </html>

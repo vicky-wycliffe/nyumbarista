@@ -196,3 +196,31 @@ a { color: inherit; }
   display: block; margin-top: .3rem;
   font-style: normal; font-weight: 600; font-size: .95rem; color: var(--butter);
 }
+/* Order section */
+.nav .nav-order { background: var(--glaze); color: var(--plum); padding: .4rem 1.1rem; border-radius: 999px; }
+.nav .nav-order:hover { color: var(--plum); filter: brightness(1.08); }
+.order-box {
+  background: rgba(255,255,255,.6); backdrop-filter: blur(6px);
+  border: 2px solid rgba(255,255,255,.8); border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(43,27,61,.18); padding: 1.5rem;
+}
+.order-row {
+  display: grid; grid-template-columns: 1fr auto auto; gap: 1rem; align-items: center;
+  padding: .8rem 0; border-bottom: 2px dotted rgba(43,27,61,.25);
+}
+.order-name { font-weight: 600; }
+.order-price { font-family: var(--font-head); font-weight: 800; color: var(--coffee); }
+.order-qty { display: flex; align-items: center; gap: .6rem; }
+.order-qty button {
+  width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--plum);
+  background: transparent; color: var(--plum); font-size: 1.2rem; cursor: pointer;
+}
+.order-qty button:hover { background: var(--plum); color: var(--milk); }
+.order-qty b { min-width: 1.5rem; text-align: center; }
+.order-total { font-family: var(--font-head); font-size: 1.5rem; margin: 1.25rem 0 1rem; }
+#order-name {
+  display: block; width: 100%; max-width: 360px; margin-bottom: 1rem;
+  padding: .8rem 1rem; border-radius: 999px; border: 2px solid var(--plum);
+  font: inherit; background: #fff;
+}
+#send-order { border: none; cursor: pointer; font: inherit; font-weight: 600; }
