@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nyumbarista | Coffee, doughnuts and a place to stay a while</title>
+  <meta name="description" content="Nyumbarista is a coffee house serving fresh coffee, doughnuts and snacks in a relaxed spot made for hanging out.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="#top">Nyumbarista</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav">
+      <a href="#menu">Menu</a>
+      <a href="#vibe">Our vibe</a>
+      <a href="#events">Events</a>
+      <a href="#visit">Visit</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Stay a while.<br>The coffee's on.</h1>
+        <p>Fresh coffee, warm doughnuts and snacks, in a spot where nobody checks the clock.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#menu">See the menu</a>
+          <a class="btn btn-ghost" href="#visit">Find us</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="doughnut"><span class="hole"></span></div>
+        <div class="steam"><i></i><i></i><i></i></div>
+        <div class="mug"></div>
+      </div>
+    </section>
+
+    <section class="section" id="menu">
+      <h2>What we're serving</h2>
+      <div class="tabs" role="tablist">
+        <button role="tab" class="tab is-active" data-tab="coffee" aria-selected="true">Coffee</button>
+        <button role="tab" class="tab" data-tab="doughnuts" aria-selected="false">Doughnuts</button>
+        <button role="tab" class="tab" data-tab="snacks" aria-selected="false">Snacks</button>
+      </div>
+
+      <ul class="menu-list is-active" id="coffee">
+        <li><img src="images/espresso.jpg" alt="Espresso" loading="lazy"><div><h3>Espresso</h3><p>Rich, short and strong.</p></div><span>$3.00</span></li>
+        <li><img src="images/americano.jpg" alt="Americano" loading="lazy"><div><h3>Americano</h3><p>Espresso stretched with hot water.</p></div><span>$3.50</span></li>
+        <li><img src="images/latte.jpg" alt="Latte" loading="lazy"><div><h3>Latte</h3><p>Smooth espresso with steamed milk.</p></div><span>$4.50</span></li>
+        <li><img src="images/cappuccino.jpg" alt="Cappuccino" loading="lazy"><div><h3>Cappuccino</h3><p>Equal parts espresso, milk and foam.</p></div><span>$4.50</span></li>
+        <li><img src="images/iced-coffee.jpg" alt="Iced coffee" loading="lazy"><div><h3>Iced coffee</h3><p>Slow-brewed and served over ice.</p></div><span>$4.00</span></li>
+      </ul>
+
+      <ul class="menu-list" id="doughnuts">
+        <li><img src="images/glazed.jpg" alt="Classic glazed" loading="lazy"><div><h3>Classic glazed</h3><p>Soft, light, sugar-glazed.</p></div><span>$2.50</span></li>
+        <li><img src="images/chocolate-dip.jpg" alt="Chocolate dip" loading="lazy"><div><h3>Chocolate dip</h3><p>Dipped in dark chocolate.</p></div><span>$3.00</span></li>
+        <li><img src="images/strawberry-sprinkle.jpg" alt="Strawberry sprinkle" loading="lazy"><div><h3>Strawberry sprinkle</h3><p>Pink icing and rainbow sprinkles.</p></div><span>$3.00</span></li>
+        <li><img src="images/cinnamon-sugar.jpg" alt="Cinnamon sugar" loading="lazy"><div><h3>Cinnamon sugar</h3><p>Rolled warm in cinnamon sugar.</p></div><span>$2.75</span></li>
+      </ul>
+
+      <ul class="menu-list" id="snacks">
+        <li><img src="images/croissant.jpg" alt="Butter croissant" loading="lazy"><div><h3>Butter croissant</h3><p>Flaky and baked fresh.</p></div><span>$3.50</span></li>
+        <li><img src="images/grilled-cheese.jpg" alt="Grilled cheese" loading="lazy"><div><h3>Grilled cheese</h3><p>Golden bread, melted cheddar.</p></div><span>$6.00</span></li>
+        <li><img src="images/samosas.jpg" alt="Samosas (3)" loading="lazy"><div><h3>Samosas (3)</h3><p>Crisp pastry with spiced filling.</p></div><span>$5.00</span></li>
+        <li><img src="images/cookie.jpg" alt="Cookie" loading="lazy"><div><h3>Cookie</h3><p>Chewy, with chocolate chunks.</p></div><span>$2.50</span></li>
+      </ul>
+      <p class="note">Sample items and prices. Replace them with the cafe's real menu and add photos to the images folder.</p>
+    </section>
+
+    <section class="section vibe" id="vibe">
+      <h2>Come for the coffee, stay for the company</h2>
+      <div class="vibe-grid">
+        <p>Grab the comfy corner, bring your laptop, or catch up with friends over a doughnut. Nyumbarista is built for lingering.</p>
+        <ul>
+          <li>Free Wi-Fi and plenty of power outlets</li>
+          <li>Cozy seating for groups big and small</li>
+          <li>Good music, never too loud</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="events">
+      <h2>What's happening</h2>
+      <div class="events">
+        <article><h3>Open mic night</h3><p>Fridays, 7 PM. Sing, read or just listen.</p></article>
+        <article><h3>Game night</h3><p>Wednesdays, 6 PM. Board games on the house.</p></article>
+        <article><h3>Doughnut Saturdays</h3><p>Fresh batches every Saturday morning.</p></article>
+      </div>
+    </section>
+
+    <section class="section visit" id="visit">
+      <h2>Visit us</h2>
+      <div class="visit-grid">
+        <div>
+          <h3>Address</h3>
+          <p>123 Main Street<br>Your City, State 00000</p>
+          <h3>Hours</h3>
+          <p>Mon to Fri: 7 AM to 8 PM<br>Sat and Sun: 8 AM to 9 PM</p>
+          <a class="btn btn-primary" href="https://maps.google.com" target="_blank" rel="noopener">Get directions</a>
+        </div>
+        <div>
+          <h3>Say hello</h3>
+          <p><a href="mailto:hello@nyumbarista.com">hello@nyumbarista.com</a><br>(000) 000-0000</p>
+          <p>Follow along on Instagram for daily specials.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Nyumbarista. All rights reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
