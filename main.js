@@ -32,12 +32,29 @@ nav.querySelectorAll('a').forEach((link) =>
 );
 
 // Footer year
-document.getElementById('year').textContent = new Date().getFullYear();
+  var orderPhone = '15550000000'; // the cafe's number: country code + number, digits only (no + or spaces)
 
-// If a photo is missing, show a colored tile instead of a broken image
-document.querySelectorAll('.menu-list img').forEach((img) => {
-  img.addEventListener('error', () => {
-    img.removeAttribute('src');
-    img.classList.add('no-photo');
+  function buildOrder() {
+    var msg = document.getElementById('order-msg');
+    var name = document.getElementById('order-name').value.trim();
+    var lines = [];
+    items.forEach(function (it, i) {
+      if (qty[i] > 0) lines.push(qty[i] + ' x ' + it.name + ' ($' + (it.price * qty[i]).toFixed(2) + ')');
+    });
+    if (lines.length === 0) { msg.textContent = 'Please pick at least one item.'; return null; }
+    if (!name) { msg.textContent = 'Please enter your name.'; return null; }
+    msg.textContent = '';
+    return 'New order from ' + name + '\n\n' + lines.join('\n') + '\n\nTotal: $' + orderTotal().toFixed(2);
+  }
+
+  document.getElementById('send-whatsapp').addEventListener('click', function () {
+    var text = buildOrder();
+    if (!text) return;
+    window.open('https://wa.me/' + orderPhone + '?text=' + encodeURIComponent(text), '_blank');
   });
-});
+
+  document.getElementById('send-sms').addEventListener('click', function () {
+    var text = buildOrder();
+    if (!text) return;
+    window.location.href = 'sms:+' + orderPhone + '?&body=' + encodeURIComponent(text);
+  });
